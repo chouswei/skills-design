@@ -6,7 +6,7 @@ description: >-
   the prose bar.
 metadata:
   pattern: pipeline
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 # LLM prompt authoring
 
@@ -28,7 +28,7 @@ Write sections in this order; omit empty ones rather than padding.
 5. **Inputs** -- paths, IDs, quotes, schemas; use fenced blocks for data.
    - Separate instructions, context, examples and variable inputs with consistent, descriptive XML-style tags (`<documents>`, `<example>`, `<input>`); nest tags when content nests.
    - Long inputs (roughly 20k+ tokens): put documents first, each tagged with source and content, and the question, instructions and output spec last. Ask the model to quote the relevant passages first, then answer from them.
-6. **Procedure** -- numbered steps when order or completeness matters; otherwise a checklist or general guidance on the problem, not a scripted chain of thought. Calibrate to measured need: emphatic or aggressive wording ("ALWAYS", "CRITICAL") can cause overtriggering, overthinking and excess verification, so add it only after a test shows the miss.
+6. **Procedure** -- numbered steps when order or completeness matters (system instructions and harness prompts); otherwise a checklist or general guidance on the problem, not a scripted chain of thought. A brief for another model does not script the steps: give the goal, guardrails, done-when and the check, and let the model choose the method (see Delegation briefs). Calibrate to measured need: emphatic or aggressive wording ("ALWAYS", "CRITICAL") can cause overtriggering, overthinking and excess verification, so add it only after a test shows the miss.
    - Tools: say when to use each and when not to. Independent calls run in parallel, dependent calls in sequence; never use placeholders or guessed parameters. After each tool result, judge its quality before the next action.
    - Delegation: do simple or sequential work directly; split out only independent workstreams or work that needs isolated context. Chain prompts only when intermediate output needs inspection or the pipeline must be enforced.
    - Research or code claims: read the relevant files or sources first, make no claims about unopened code, verify sources, and report uncertainty and evidence gaps instead of inventing.
@@ -41,13 +41,21 @@ Examples: when format, tone or edge-case handling is hard to describe, add a few
 Long-running work: tell the model to make incremental progress and to keep durable state in files it can reread: structured status (task and test pass/fail), free-form progress notes with next steps, and checkpoints or version control where available. Give explicit resume instructions (what to read first, how to confirm the current state) and describe the real harness behavior (context compaction, persistence); never imply unlimited context or invent storage.
 
 ## Delegation briefs (helpers, orchestral parts)
-A helper or performer brief is self-contained: goal, allowed paths and tools, evidence format, context pointers (plain paths, never @), stop conditions and where to return results. Pass only the skills it needs. A helper that inherits the author's context (fork) is not an independent review. Briefs keep the owner gates: no push without go, the owner merges.
+A helper or performer brief is self-contained and sized to the real goal, not a smaller stand-in. It gives:
+- the bigger goal;
+- guardrails (allowed paths and tools, owner gates, stop conditions);
+- a clear definition of done;
+- a way to check the work (the test, command or evidence to return);
+- context pointers (plain paths, never @) and where to return results.
+
+Pass only the skills it needs. Do not script the steps; the model investigates and chooses the method. Do not undersize the task: if the check can catch a miss, give the model the whole goal rather than a scripted slice. A helper that inherits the author's context (fork) is not an independent review. Briefs keep the owner gates: no push without go, the owner merges.
 
 ## Skill audit
 Measure skill cost with `/skill-doctor` (Claude Code 2.1.252+) only from a launch that starts no services and runs no hooks; until then use SKILL.md bytes/4 as a proxy and say so. Separate listing cost (description) from invocation cost (body). Never auto-disable or delete skills from the audit. Check frontmatter parses as YAML.
 
 ## Anti-patterns
 - Prescribing line-by-line edits when the model should investigate.
+- Scripting the steps in a brief, or undersizing it to a slice instead of the real goal plus a check.
 - Vague success ("make it better", "fix issues").
 - Mixing human marketing tone into LLM instructions.
 - Opaque tier codes without a gloss.
@@ -59,6 +67,7 @@ Measure skill cost with `/skill-doctor` (Claude Code 2.1.252+) only from a launc
 
 ## Review checklist
 - [ ] Goal is one clear outcome, and act vs advise is explicit
+- [ ] A brief states the bigger goal, guardrails, a testable done-when and a way to check the work, and does not script the steps or undersize the task
 - [ ] Constraints are enforceable and carry reasons; action limits match reversibility
 - [ ] Output shape is unambiguous and stated positively
 - [ ] Done-when is testable without the author's taste
