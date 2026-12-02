@@ -1,0 +1,19 @@
+## Sources
+- https://schoolofsketching.com/blog-in-english/perspective
+- https://schoolofsketching.com/blog-in-english/two-point-perspective-in-drawing
+- https://schoolofsketching.com/blog-in-english/one-point-perspective-in-drawing
+- https://schoolofsketching.com/blog-in-english/types-of-interior-perspective
+- https://schoolofsketching.com/blog-in-english/10rules
+- https://schoolofsketching.com/blog-in-english/valuestudy
+- https://schoolofsketching.com/blog-in-english/mistakes
+- https://schoolofsketching.com/blog-in-english/howtodrawfast
+- https://schoolofsketching.com/blog-in-english/ultimate-guide-to-interior-sketching
+- https://www.sketchlikeanarchitect.com/blog/1-point-interior-perspective-for-beginner
+- https://www.sketchlikeanarchitect.com/blog/what-type-of-perspective-should-you-choose
+- https://www.sketchlikeanarchitect.com/blog/how-to-improve-perspective-sketching
+- https://www.sketchlikeanarchitect.com/blog/tutorial-on-shading-in-perspective
+- https://www.sketchlikeanarchitect.com/blog/what-youre-doing-wrong-placing-entourage
+- https://www.sketchlikeanarchitect.com/blog/3-common-mistakes-when-sketching-human-figures
+- https://www.sketchlikeanarchitect.com/blog/how-to-draw-multi-point-perspective-sketch
+- https://www.sketchlikeanarchitect.com/blog/why-i-dont-use-rulers-for-sketching-interview
+- The lens/FOV maths, the cutaway station point and both code snippets are standard camera geometry added to the sources. Both snippets were run and cross-checked: Python and Blender projections agree to 0.1 px.

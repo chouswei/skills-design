@@ -1,0 +1,62 @@
+---
+name: pr-self-review
+description: >-
+  Use when the owning bot or its Claude Code run reviews its own PR before the
+  owner merges: state the claim first, read the artifact, run instead of trust,
+  prove the tests bite, match model to code, then give PASS/NARROW/BLOCK with
+  per-item KEEP/KILL/NARROW/CORRECT/EXTEND and BLOCKING/LATER tags.
+metadata:
+  pattern: reviewer
+  version: 1.0.2
+---
+# PR self-review (v1.0.2)
+
+## When
+You own the PR and you review it yourself. No other bot reviews it. The owner merges.
+In-run concertmaster (and other in-run reviewer) roles use this method as the owning bot's own check.
+
+Verdict words and the proof bar come from `first-principles-work-critique`. For code vs a locked model, classify with `ssot-lock-gap-review`. Do not repeat them here; use them.
+
+## Steps
+1. **State the claim first.** List every behaviour the PR adds, changes or widens. Diff it against the default branch.
+   - Each behaviour must be in the model or requirements in THIS PR (claim before build).
+   - Gaps that existed before the PR may be tagged LATER.
+   - Treat a widening as suspect (for example an update with no WHERE). Refuse or narrow it unless a requirement asks for it.
+   - A state that reload or migration can lose (for example an old file without a new field) is a claim too. State what happens, or test it.
+2. **Read the artifact itself.** Cite file:line. Use no invented numbers. A number goes in only if a run printed it.
+3. **Run, don't trust.**
+   - Run the model validator on the default branch and on head. Compare error counts per file. Fail if any file gets worse.
+   - Run the focused tests.
+   - Reproduce every claimed bug and every edge (for example NOT, OR, AND with unknown or non-finite values).
+   - If no validator or test can run, write 'not run' plus the reason in the report. Never count a check that didn't run as passed. Never quote a perf or timing number the run didn't print.
+4. **Prove the tests bite.** Revert the fix, confirm the new tests fail, and report the count.
+5. **Model matches code.** Line references are current. Every refusal code and protected key is listed. Each verification names its tests by `::name`.
+6. **Verdict.** PASS, NARROW or BLOCK for the PR, plus KEEP/KILL/NARROW/CORRECT/EXTEND per item.
+   - Tag every item BLOCKING or LATER.
+   - Carry LATER items forward in the PR body. Never drop one.
+7. **Re-review covers the original finding, the delta and the affected dependencies.** Reuse passing evidence whose own relevant inputs, claims and dependencies are unchanged, citing its provenance; do not require an unchanged global head. Independent findings get an independent recheck; there is no blanket re-review.
+8. **Ship only the narrower true claim.** Merges are the owner's.
+
+## Report template
+```
+PR: <repo>#<n>  head <sha>  vs <default branch> <sha>
+Verdict: PASS | NARROW | BLOCK
+
+Claims (behaviour -> where required in this PR):
+1. <behaviour> -> <model/requirement file:line> | widening? <yes/no, why>
+
+Validator (errors per file, default -> head):
+- <file>: <n> -> <n>
+
+Tests: <command> -> <passed>/<total> (printed)
+Bite check: fix reverted -> <n> new tests fail
+Edges reproduced: <NOT / OR / AND unknown / non-finite ...> -> <result>
+Model vs code: line refs current <y/n>; refusal codes + protected keys listed <y/n>; tests named by ::name <y/n>
+
+Items:
+- <item> | KEEP/KILL/NARROW/CORRECT/EXTEND | BLOCKING/LATER | <file:line> | <action>
+
+LATER carried to PR body: <list, none dropped>
+Shipped claim: <the narrower true claim>
+Merge: owner
+```
