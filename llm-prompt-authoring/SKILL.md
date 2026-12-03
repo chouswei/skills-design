@@ -11,7 +11,7 @@ metadata:
 # LLM prompt authoring
 
 ## When
-Authoring or reviewing a prompt, task card, subagent brief, or system instruction that another model will run (for example a Claude model). Not for human-only articles (use [formal-human-prose-edit](sand-workflow:formal-human-prose-edit)).
+Authoring or reviewing a prompt, task card, subagent brief, or system instruction that another model will run (for example a Claude model). Not for human-only articles (use [formal-human-prose-edit](../formal-human-prose-edit/SKILL.md)).
 
 ## Pairing
 Apply cursor-user-skills pack: `prompt-writing-discipline` (under `~/.cursor/skills/prompt-writing-discipline` or `~/.claude/skills/prompt-writing-discipline`) to every line: accurate, precise, low noise, consistent, coherent; clear English names; expand house labels once; positive framing; ASCII for LLM-consumed text.
