@@ -1,5 +1,5 @@
 ---
-name: Invention along principles
+name: invention-along-principles
 description: >-
   Use when defining, teaching, or running invention as experiment: delete the
   lying part, diverge candidates, remeter with a proof bar, converge
@@ -10,8 +10,11 @@ description: >-
   is what is bound. Pair with first-principles-work-critique for the cut.
 metadata:
   pattern: pipeline
-  version: 1.1.0
+  version: "1.1.1"
 ---
+
+# Invention along principles
+
 **Invention** = producing a new, working thing by **experiment under named principles**, not by brainstorm theater or vibes-as-ship.
 
 Principles are the non-negotiable axes. Experiments are the only proof. Soft-pass is the enemy.

@@ -1,5 +1,5 @@
 ---
-name: Fukasawa design critique
+name: fukasawa-design-critique
 description: >-
   Use when reviewing a product, screen, object, UX flow, furniture, packaging,
   or brand design through Naoto Fukasawa’s lens: Without Thought, outline
