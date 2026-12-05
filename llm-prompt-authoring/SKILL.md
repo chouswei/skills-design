@@ -6,7 +6,7 @@ description: >-
   the prose bar.
 metadata:
   pattern: pipeline
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 # LLM prompt authoring
 
@@ -47,6 +47,7 @@ A helper or performer brief is self-contained and sized to the real goal, not a 
 - a clear definition of done;
 - a way to check the work (the test, command or evidence to return);
 - context pointers (plain paths, never @) and where to return results.
+- when the work uses remote commands, run them in a non-login shell (never `bash -l` or `bash -lc`) and wrap each ssh/scp or other remote call in a timeout (for example `timeout 120 ssh ...`) so a hang fails fast and reports;
 
 Pass only the skills it needs. Do not script the steps; the model investigates and chooses the method. Do not undersize the task: if the check can catch a miss, give the model the whole goal rather than a scripted slice. A helper that inherits the author's context (fork) is not an independent review. Briefs keep the owner gates: no push without go, the owner merges.
 
