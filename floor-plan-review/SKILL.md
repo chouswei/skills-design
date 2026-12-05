@@ -1,5 +1,5 @@
 ---
-name: Floor plan review
+name: floor-plan-review
 description: >-
   Use when checking a residential floor plan (or each revision of one) for
   function, flow, proportion, storage, future flexibility, daylight and

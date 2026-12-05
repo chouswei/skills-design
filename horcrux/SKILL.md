@@ -1,5 +1,5 @@
 ---
-name: Horcrux
+name: horcrux
 description: >-
   Use when collecting how a person decides and turning that into reusable
   skills and a bot profile (a Horcrux), not when you only want a biography.

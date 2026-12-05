@@ -1,5 +1,5 @@
 ---
-name: Super Normal check
+name: super-normal-check
 description: >-
   Use when judging whether an object, tool, UI chrome, or interior piece is
   Super Normal (exact normality) rather than quiet-as-style: atmosphere and use
