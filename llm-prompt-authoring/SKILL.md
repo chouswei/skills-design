@@ -6,7 +6,7 @@ description: >-
   the prose bar.
 metadata:
   pattern: pipeline
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 # LLM prompt authoring
 
@@ -44,11 +44,11 @@ Long-running work: tell the model to make incremental progress and to keep durab
 A helper or performer brief is self-contained and sized to the real goal, not a smaller stand-in. It gives:
 - the bigger goal;
 - guardrails (allowed paths and tools, owner gates, stop conditions);
-- a clear definition of done;
+- a clear definition of done that asks for the outcome: the job done, checked and reported back, not a draft (a done job still ends in a PR or proposal the owner merges);
 - a way to check the work (the test, command or evidence to return);
 - context pointers (plain paths, never @) and where to return results.
 
-Pass only the skills it needs. Do not script the steps; the model investigates and chooses the method. Do not undersize the task: if the check can catch a miss, give the model the whole goal rather than a scripted slice. A helper that inherits the author's context (fork) is not an independent review. Briefs keep the owner gates: no push without go, the owner merges.
+Pass only the skills it needs. Do not script the steps; the model investigates and chooses the method. Do not undersize the task: if the check can catch a miss, give the model the whole goal rather than a scripted slice. A helper that inherits the author's context (fork) is not an independent review. Briefs keep the owner gates: no push without go, the owner merges. When the result comes back, the owning bot runs its own review skill (for example pr-self-review or first-principles-work-critique) before its single result message to the owner; no outside review.
 
 ## Skill audit
 Measure skill cost with `/skill-doctor` (Claude Code 2.1.252+) only from a launch that starts no services and runs no hooks; until then use SKILL.md bytes/4 as a proxy and say so. Separate listing cost (description) from invocation cost (body). Never auto-disable or delete skills from the audit. Check frontmatter parses as YAML.
