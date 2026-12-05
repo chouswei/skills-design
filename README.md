@@ -1,6 +1,6 @@
 # skills-design
 
-Design and critique skills: first-principles work critique, PR self-review, Fukasawa / Super Normal critique, frontend and interface review, prompt and prose craft, floor plans.
+Design and critique skills: first-principles work critique, PR self-review, Fukasawa / Super Normal critique, frontend and interface review, Apple HIG review, prompt and prose craft, floor plans.
 
 Agent Skills for Cursor and Claude Code. Each folder holds one skill (`<name>/SKILL.md`).
 
@@ -8,8 +8,9 @@ Agent Skills for Cursor and Claude Code. Each folder holds one skill (`<name>/SK
 
 Symlink a skill folder into `~/.cursor/skills/` and/or `~/.claude/skills/`, or use a project-level `.cursor/skills/` or `.claude/skills/` folder. Do not clone this repo over an existing skills folder.
 
-## Skills (19)
+## Skills (20)
 
+- `apple-design`
 - `decision-checks`
 - `design-routing`
 - `first-principles-work-critique`
