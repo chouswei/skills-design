@@ -7,15 +7,15 @@ description: >-
   per-item KEEP/KILL/NARROW/CORRECT/EXTEND and BLOCKING/LATER tags.
 metadata:
   pattern: reviewer
-  version: 1.0.2
+  version: 1.0.3
 ---
-# PR self-review (v1.0.2)
+# PR self-review (v1.0.3)
 
 ## When
 You own the PR and you review it yourself. No other bot reviews it. The owner merges.
 In-run concertmaster (and other in-run reviewer) roles use this method as the owning bot's own check.
 
-Verdict words and the proof bar come from `first-principles-work-critique`. For code vs a locked model, classify with `ssot-lock-gap-review`. Do not repeat them here; use them.
+Verdict words and the proof bar come from `first-principles-work-critique`. For a PR vs the repo's SysML source of truth, run the PR review section of `ssot-lock-gap-review` as the default SysML check on your own PR; for other code vs a locked model, classify with the same skill. Do not repeat them here; use them.
 
 ## Steps
 1. **State the claim first.** List every behaviour the PR adds, changes or widens. Diff it against the default branch.
