@@ -6,7 +6,7 @@ description: >-
   copy) for this brief instead of templated defaults.
 metadata:
   pattern: pipeline
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 # Frontend design
 
@@ -53,14 +53,50 @@ Typographic tells to avoid unless asked: one accented word in a headline, all-ca
 - Structure is information. Borders, numbering, dividers and labels must encode something about the content.
 - Ambient motion: one orchestrated moment (a load sequence or one reveal), not fade-up on every section and hover on every card. Motion that answers a user action is welcome when it shows what changed.
 
-## 5. Restraint and quality floor
+## 5. Color
+
+Color source: Isaac (@isaacdsign), "Color for Designers", https://x.com/isaacdsign/status/2130374365435060500. Rules reworded.
+
+- Keep most of the palette muted. Save the bright colors for the few places that need attention, such as the primary button.
+- Run a greyscale test: turn the design grey, and the hierarchy should still read. If it doesn't, fix lightness before you fix hue.
+- Use one brand color and lots of neutrals.
+- Split the palette about 60/30/10: dominant (usually the background or neutral), secondary, and accent.
+- Build one 10-step scale (50–900) from the brand color. Pick every shade from that scale instead of inventing new ones. One way to make the steps is to lay the color over black at falling opacity and sample each step.
+- Name tokens by role (`text-secondary`, `error`), not by look (`grey-500`, `red`). Keep red and green for error and success.
+- Use one color for everything clickable, so links and buttons read as interactive.
+- Design every state: default, hover, pressed, focus and disabled. Make each state one step up or down the scale from the default.
+- Dark mode is not an inversion. Use dark greys instead of pure black, lift raised surfaces with lighter greys, and desaturate bright colors.
+- Give body text at least 4.5:1 contrast against its background.
+- Never let color be the only signal. Pair it with an icon or text, and label charts directly.
+- Perceived lightness changes with hue: yellow looks brighter than blue at the same scale step. Check each step by eye.
+- Tint greys toward the brand hue so neutrals feel part of the palette.
+- Judge colors in place, on the real surface next to their neighbours, not as lone swatches.
+- Tint shadows toward the palette instead of using pure black.
+
+### Color cheatsheet
+
+| Check | Pass |
+| --- | --- |
+| Mute and accent | Most colors muted; bright only where attention is needed |
+| Greyscale test | Hierarchy survives without hue |
+| Palette | One brand color, lots of neutrals, 60/30/10 split |
+| Scale | Every shade from one 50–900 scale |
+| Tokens | Named by role; red and green only for error and success |
+| Clickable | One color for all interactive elements |
+| States | Default, hover, pressed, focus, disabled, one step apart |
+| Dark mode | Dark greys, lighter raised surfaces, desaturated brights |
+| Contrast | Body text ≥ 4.5:1 |
+| Not color alone | Icon or text alongside; charts labeled |
+| Tints | Greys and shadows tinted, never pure black |
+
+## 6. Restraint and quality floor
 
 - Spend boldness in one place. Keep everything around it quiet. Before finishing, remove one accessory.
 - Always ship: responsive to mobile, visible keyboard focus, reduced motion respected, readable contrast, a harmonious palette. Don't announce it.
 - Critique while building. If a preview is available, look at the rendered page, not just the code.
 - If you have a notes space, record what you tried so the next pass does something new.
 
-## 6. Words are design content
+## 7. Words are design content
 
 - Write from the user's side: "notifications", not "webhook config". Plain and specific beats clever.
 - Active voice. A button says what happens ("Save changes", not "Submit"). Keep one name through the flow: "Publish" leads to "Published".
@@ -77,3 +113,6 @@ Typographic tells to avoid unless asked: one accented word in a headline, all-ca
 | Fade-up on every section | Keep one orchestrated moment |
 | Placeholder or generic copy | Write real, user-side copy |
 | No focus style, no reduced-motion path, breaks on mobile | Fix before handing over |
+
+## History
+- 1.1.0 (2026-12-09): add section 5, Color: muted palette, greyscale test, one brand color with neutrals, 60/30/10, 50–900 scale, role-named tokens, one clickable color, states, dark mode, 4.5:1 contrast, color never the only signal, tinted greys and shadows, plus a cheatsheet. Source: Isaac (@isaacdsign), "Color for Designers". Owner ask t503u.
