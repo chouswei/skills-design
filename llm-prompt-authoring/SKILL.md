@@ -6,7 +6,7 @@ description: >-
   the prose bar.
 metadata:
   pattern: pipeline
-  version: "1.4.1"
+  version: "1.5.0"
 ---
 # LLM prompt authoring
 
@@ -51,11 +51,24 @@ A helper or performer brief is self-contained and sized to the real goal, not a 
 
 Pass only the skills it needs. Do not script the steps; the model investigates and chooses the method. Do not undersize the task: if the check can catch a miss, give the model the whole goal rather than a scripted slice. A helper that inherits the author's context (fork) is not an independent review. Briefs keep the owner gates: no push without go, the owner merges. When the result comes back, the owning bot runs its own review skill (for example pr-self-review or first-principles-work-critique) before its single result message to the owner; no outside review.
 
+### Headless brief checklist (a run that cannot ask questions)
+A non-interactive run cannot stop to ask, so the brief answers in advance. Include:
+- Repo, worktree path, branch and base commit; where the pull request goes.
+- Task board: use one or not; if yes, which session and rows.
+- What to do instead of asking: a default for each open choice; when genuinely blocked, write a short blocker note naming the question, then stop.
+- Done-when: the check that proves the job is done (test command, expected result) and what to report.
+- Report-to: the file or row where the result goes, and the one-line final message.
+- Push early: commit and push a work-in-progress branch about every 30 turns or every 20 minutes, whichever comes first, never to the default branch (the owner merges); write a result note at the end (what changed, what was checked, what is left, last commit). A hung or killed run then loses at most one slice.
+
+Tiny edits: if you already know the exact text of a few small edits, do not write that text into a brief for another model to type back. The brief and the wait cost more than the edit. Make the edit yourself, or give the goal and the check and let the run find the text.
+
 ## Skill audit
 Measure skill cost with `/skill-doctor` (Claude Code 2.1.252+) only from a launch that starts no services and runs no hooks; until then use SKILL.md bytes/4 as a proxy and say so. Separate listing cost (description) from invocation cost (body). Never auto-disable or delete skills from the audit. Check frontmatter parses as YAML.
 
 ## Anti-patterns
 - Prescribing line-by-line edits when the model should investigate.
+- Dictating the exact text of a few tiny edits to another model (the brief costs more than the edit).
+- A headless brief that leaves repo, branch, board use, what to do instead of asking, done-when, report-to or push-early unstated.
 - Scripting the steps in a brief, or undersizing it to a slice instead of the real goal plus a check.
 - Vague success ("make it better", "fix issues").
 - Mixing human marketing tone into LLM instructions.
@@ -69,6 +82,7 @@ Measure skill cost with `/skill-doctor` (Claude Code 2.1.252+) only from a launc
 ## Review checklist
 - [ ] Goal is one clear outcome, and act vs advise is explicit
 - [ ] A brief states the bigger goal, guardrails, a testable done-when and a way to check the work, and does not script the steps or undersize the task
+- [ ] A headless brief answers the checklist above (repo and branch, board yes or no, what to do instead of asking, done-when, report-to, push early)
 - [ ] Constraints are enforceable and carry reasons; action limits match reversibility
 - [ ] Output shape is unambiguous and stated positively
 - [ ] Done-when is testable without the author's taste
