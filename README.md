@@ -1,6 +1,6 @@
 # skills-design
 
-Design and critique skills: first-principles work critique, PR self-review, Fukasawa / Super Normal critique, frontend and interface review, Apple HIG review, prompt and prose craft, floor plans.
+Design and critique skills: first-principles work critique, PR self-review, Fukasawa / Super Normal critique, frontend and interface review, Apple HIG review, prompt and prose craft, floor plans. Also decision and review methods (decision inversion, MCDM, empirical paradox synthesis, incentive, risk and launch-readiness reviews) and prompt-writing discipline.
 
 Agent Skills for Cursor and Claude Code. Each folder holds one skill (`<name>/SKILL.md`).
 
@@ -8,11 +8,13 @@ Agent Skills for Cursor and Claude Code. Each folder holds one skill (`<name>/SK
 
 Symlink a skill folder into `~/.cursor/skills/` and/or `~/.claude/skills/`, or use a project-level `.cursor/skills/` or `.claude/skills/` folder. Do not clone this repo over an existing skills folder.
 
-## Skills (20)
+## Skills (27)
 
 - `apple-design`
 - `decision-checks`
+- `decision-inverter`
 - `design-routing`
+- `empirical-paradox-synthesis`
 - `first-principles-work-critique`
 - `floor-plan-review`
 - `formal-human-prose-edit`
@@ -21,13 +23,18 @@ Symlink a skill folder into `~/.cursor/skills/` and/or `~/.claude/skills/`, or u
 - `fukasawa-getting-started`
 - `horcrux`
 - `horcrux-getting-started`
+- `incentive-alignment-reviewer`
 - `interface-review`
 - `invention-along-principles`
+- `launch-readiness-assessor`
 - `llm-prompt-authoring`
+- `mcdm-decider`
 - `one-point-interior-perspective`
 - `plan-to-interior-view`
 - `platform-design-rules`
 - `pr-self-review`
+- `prompt-writing-discipline`
+- `risk-assessor`
 - `super-normal-check`
 - `without-thought-observation`
 
