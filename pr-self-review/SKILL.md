@@ -7,9 +7,9 @@ description: >-
   per-item KEEP/KILL/NARROW/CORRECT/EXTEND and BLOCKING/LATER tags.
 metadata:
   pattern: reviewer
-  version: 1.0.4
+  version: 1.0.5
 ---
-# PR self-review (v1.0.4)
+# PR self-review (v1.0.5)
 
 ## When
 You own the PR and you review it yourself. No other bot reviews it. The owner merges.
@@ -30,6 +30,7 @@ Verdict words and the proof bar come from `first-principles-work-critique`. For 
    - Run the focused tests.
    - Reproduce every claimed bug and every edge (for example NOT, OR, AND with unknown or non-finite values).
    - If no validator or test can run, write 'not run' plus the reason in the report. Never count a check that didn't run as passed. Never quote a perf or timing number the run didn't print.
+   - **Repo verification skill.** If the repo has a verification skill (how to start it, drive its real flow and read the result), the run follows it for the end-to-end check and records the printed result in RESULT as one short line (RESULT.md is capped at 20 lines). If it has none and the change touches a user-facing flow, say so under not run. The verification skill stops any process it started and cleans up its temp files before it exits. A repo's keeper writes that verification skill as a repo skill via a PR.
 4. **Prove the tests bite.** Revert the fix, confirm the new tests fail, and report the count.
 5. **Model matches code.** Line references are current. Every refusal code and protected key is listed. Each verification names its tests by `::name`.
 6. **Verdict.** PASS, NARROW or BLOCK for the PR, plus KEEP/KILL/NARROW/CORRECT/EXTEND per item.
@@ -64,3 +65,4 @@ Merge: owner
 
 ## History
 - 1.0.4 (2026-12-11): when a hand-off run does the review it saves REVIEW.md and the bot checks by report; the bot repeats the steps only when RESULT is missing, contradicts CI, or the change is architecture, interface or requirement (owner card t521s2391, report grokbot-token-audit-20261211 F3).
+- 1.0.5 (2026-12-17): step 3 follows the repo's verification skill for the end-to-end check when there is one, records its result as one short line in RESULT.md, and asks it to stop what it started and clean temp files (owner card t546s2600).
