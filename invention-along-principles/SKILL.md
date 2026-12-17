@@ -10,7 +10,7 @@ description: >-
   is what is bound. Pair with first-principles-work-critique for the cut.
 metadata:
   pattern: pipeline
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Invention along principles
@@ -79,7 +79,7 @@ Skip this for small, reversible, low-stakes work: reuse a known approach and say
 1. **Goal.** One sentence saying what must be true at the end, naming no solution, tool or mechanism. Restate a request that names a solution as the outcome it is meant to reach.
 2. **Beliefs.** List every belief the current plan rests on, one per line, marked checked or unchecked. Checked means verified against the artifact, data or a run; "everyone does it" or "it has always been so" is unchecked.
 3. **Limits.** For each constraint, name who set it and why. If nobody can say, or the reason no longer holds, it is inherited: question it with its owner. A limit set by physics, law or the owner's lock stays.
-4. **Candidates.** Build the 2–N candidates of loop step 4 from the checked beliefs and real limits first. Look at how others solve it only after that, and note which unchecked assumption each borrowed answer carries.
+4. **Candidates.** Build the 2–N candidates of loop step 4 from the checked beliefs and real limits first. Look at how others solve it only after that, and note which unchecked assumption each borrowed answer carries. When two measured pulls conflict, optionally add a candidate that meets both through a mechanism (phasing, scoping, guardrails or a seam), not an average.
 
 ## Invent loop (operational)
 
@@ -142,3 +142,4 @@ One short card:
 
 ## History
 - 1.2.0 (2026-12-17): added "Frame before candidates" (solution-free goal, checked or unchecked beliefs, inherited limits, candidates from checked beliefs first), the smallest-version check in principle 2, and five questions on the riskiest assumption (owner card t548s2623).
+- 1.2.1 (2026-12-17): framing step 4 adds an optional both/and candidate when two measured pulls conflict (owner card t548s2629).
