@@ -10,7 +10,7 @@ description: >-
   is what is bound. Pair with first-principles-work-critique for the cut.
 metadata:
   pattern: pipeline
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # Invention along principles
@@ -57,7 +57,7 @@ Not one branded method — a family that shares **purpose ↔ principle ↔ deci
 ## Principles (non-negotiable)
 
 1. **Claim first.** State the sold claim in one sentence before the build. Invention without a claim cannot remeter. Each requirement names the person who owns it; an ownerless requirement is a deletion candidate.
-2. **Delete before optimize.** Name the part that should not exist. Do not improve, seed, or special-case it. A metaphor may teach; once it is a type, it is fog. Automate last: order is question the requirement, delete, simplify, speed up, then automate.
+2. **Delete before optimize.** Name the part that should not exist. Before deleting, state the smallest version that would still meet the goal; every part beyond it must name the checked belief or real limit that requires it, and a part with none is a deletion candidate. Do not improve, seed, or special-case it. A metaphor may teach; once it is a type, it is fog. Automate last: order is question the requirement, delete, simplify, speed up, then automate.
 3. **Proof bar before green.** Name meters (what, how, pass/fail) *before* running. No bar → no KEEP.
 4. **A path to run it.** A meter counts only if someone can actually run it: who, on what real system or apparatus, with what access, at what cost and time. Check the path exists; if a part is missing, building that path is the next step. An experiment with no path entails nothing.
 5. **Sufficiency over story.** Evidence must *entail* the claim (no more, no less). Efficiency never outranks sufficiency or quality. Speed is remeter rate, not story rate.
@@ -72,10 +72,20 @@ Not one branded method — a family that shares **purpose ↔ principle ↔ deci
 
 **Prerequisites for question-and-delete.** (a) The system is complete: the whole architecture is on paper, so the reviewer can see what each part serves and what a cut would break; on a partial system, finish the architecture first and cut nothing. (b) The reviewer can review all of it: if any part is out of reach (not shown, or another lane the reviewer cannot read), cuts touching it wait; a write wall between lanes blocks writing only, not reading, so walled parts can still be read for review. (c) Authority: questioning a requirement means asking its named owner; a cut is a recommendation until that owner accepts it; owner locks can be questioned, never deleted by the reviewer; deletion is irreversible, so it waits for the owner's yes.
 
+## Frame before candidates
+
+Skip this for small, reversible, low-stakes work: reuse a known approach and say so. Run it when the usual answers are stuck, the stakes are high, the step is hard to undo, or a requirement is kept because that is how it is done.
+
+1. **Goal.** One sentence saying what must be true at the end, naming no solution, tool or mechanism. Restate a request that names a solution as the outcome it is meant to reach.
+2. **Beliefs.** List every belief the current plan rests on, one per line, marked checked or unchecked. Checked means verified against the artifact, data or a run; "everyone does it" or "it has always been so" is unchecked.
+3. **Limits.** For each constraint, name who set it and why. If nobody can say, or the reason no longer holds, it is inherited: question it with its owner. A limit set by physics, law or the owner's lock stays.
+4. **Candidates.** Build the 2–N candidates of loop step 4 from the checked beliefs and real limits first. Look at how others solve it only after that, and note which unchecked assumption each borrowed answer carries.
+
 ## Invent loop (operational)
 
 ```
-1. Name claim + non-claims
+0. Frame before candidates (above)
+1. Name claim + non-claims, from the goal
 2. Delete the part that should not exist
 3. Name proof bar (meters + pass/fail) and the path to run it (who, on what, access, cost); if the path is missing, build it first
 4. Diverge 2–N candidates (cheap prototypes / apparatus)
@@ -89,7 +99,7 @@ Building is not selling: GO lets the experiment be built and run before KEEP. Co
 
 Arthur-shaped check: is the claim a *purpose* linked to a *principle*, and does each remeter resolve a real subproblem toward constructable parts?
 
-RAT-shaped check: is this the riskiest unsupported assumption, tested as cheaply as possible?
+RAT-shaped check: is this the riskiest unsupported assumption, tested as cheaply as possible? For that assumption, answer: how do we know it, where did it come from, who benefits if it is believed, what observation would prove it wrong, and what would be done if it were false.
 
 ## Soft-pass checklist (void invent if any)
 
@@ -129,3 +139,6 @@ One short card:
 - Pure brainstorm with no intent to remeter → diverge only; do not call it invention
 - On-domain physics/math proofs → use real domain necessaries; do not invent product fields from analogy symbols
 - Convergent review of someone else's already-claimed green → use first-principles-work-critique alone
+
+## History
+- 1.2.0 (2026-12-17): added "Frame before candidates" (solution-free goal, checked or unchecked beliefs, inherited limits, candidates from checked beliefs first), the smallest-version check in principle 2, and five questions on the riskiest assumption (owner card t548s2623).

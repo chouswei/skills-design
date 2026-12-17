@@ -38,6 +38,7 @@ Each row fails sufficiency for the sold claim. Do not add rows without a one-lin
 ## Quality bar
 
 - Name a change or decision, not a vibe.
+- Say each cut in plain words; a term you cannot explain plainly marks a part not yet understood, so open it before judging it.
 - Concrete alternatives > "consider..."
 - CORRECT = error + replacement, not "fix it."
 - EXTEND = name the missing path the experiment already requires, not a new product.
