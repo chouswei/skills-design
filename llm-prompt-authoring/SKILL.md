@@ -6,7 +6,7 @@ description: >-
   the prose bar.
 metadata:
   pattern: pipeline
-  version: "1.5.0"
+  version: "1.5.1"
 ---
 # LLM prompt authoring
 
@@ -22,7 +22,7 @@ Test for the whole prompt: a capable colleague with no background could execute 
 Write sections in this order; omit empty ones rather than padding.
 
 1. **Role** -- one line: who the model is for this task (set it in the system prompt when one exists).
-2. **Goal** -- the outcome, requested behavior and deliverable, not the method. State whether to act (implement, edit) or only advise (research, recommend); a vague "can you suggest" yields suggestions only.
+2. **Goal** -- the outcome, requested behavior and deliverable, not the method. State whether to act (implement, edit) or only advise (research, recommend); a vague "can you suggest" yields suggestions only. Before starting, restate the goal in your own words, plus the smallest change that meets it.
 3. **Context** -- only facts the model cannot look up; cite sources when claims matter. Give the reason behind each non-obvious constraint so the model can generalize from it.
 4. **Constraints** -- hard MUST / MUST NOT; keep short, each with its reason. Bound autonomy by reversibility: local reversible work may proceed; destructive, shared or external actions need approval; never bypass safety checks or discard work the model did not make. Keep scope tight: no unrelated changes, extra files or abstractions.
 5. **Inputs** -- paths, IDs, quotes, schemas; use fenced blocks for data.
@@ -81,6 +81,7 @@ Measure skill cost with `/skill-doctor` (Claude Code 2.1.252+) only from a launc
 
 ## Review checklist
 - [ ] Goal is one clear outcome, and act vs advise is explicit
+- [ ] The goal is restated in your own words, with the smallest change that meets it
 - [ ] A brief states the bigger goal, guardrails, a testable done-when and a way to check the work, and does not script the steps or undersize the task
 - [ ] A headless brief answers the checklist above (repo and branch, board yes or no, what to do instead of asking, done-when, report-to, push early)
 - [ ] Constraints are enforceable and carry reasons; action limits match reversibility
@@ -96,3 +97,6 @@ Measure skill cost with `/skill-doctor` (Claude Code 2.1.252+) only from a launc
 Return the prompt ready to paste, plus a 2--5 line rationale of choices (tone, section cuts, risk).
 
 Sources: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+
+## History
+- 1.5.1: Goal: before starting, restate the goal in your own words, plus the smallest change that meets it; checklist line added (owner card t587s2790).
