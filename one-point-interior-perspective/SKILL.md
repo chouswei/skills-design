@@ -4,7 +4,7 @@ description: >-
   Use when constructing or checking a frontal (1-point) interior view by hand or over a computed base: back wall as true rectangle, horizon at eye height, VP placement, measuring depth with distance point/diagonals, placing furniture, doors and windows from plan dimensions, self-check.
 metadata:
   pattern: pipeline
-  version: "1.0"
+  version: "1.0.1"
 ---
 # One-point interior perspective
 
@@ -48,7 +48,7 @@ Widths and heights are easy, because you measure them on the back wall with `s`.
 1. **Plan to floor.** Read each item's footprint from the plan: distance from the left wall (x) and distance from the back wall (d). Mark x on the back-wall floor line with `s` and pull a line from the VP through it toward the viewer. Find d with method A or the grid. The crossings give the footprint corners.
 2. **Bounding box first.** Draw each piece as a simple box: footprint, then height, then top. Draw the biggest and key pieces first, then detail inside the boxes (legs, cushions, handles).
 3. **Heights.** Every front face parallel to the back wall is a true rectangle. Once you have the width of its bottom edge on the page, its height on the page = that width × (real height ÷ real width). Another way: mark the true height on the back wall and slide it forward along a side-wall depth line, then across with a horizontal.
-4. **Typical heights** (check them against the brief): seat 0.42–0.45 m, sofa back 0.75–0.85 m, dining table 0.72–0.75 m, kitchen worktop about 0.90 m, bed top 0.45–0.55 m, door 2.0–2.1 m high and 0.8–0.9 m wide, window sill 0.8–0.9 m. A standing person is about 1.75 m, and a storey is about 3.5 m, or two people.
+4. **Typical heights.** When the brief gives no height, take it from [references/typical-heights.md](references/typical-heights.md) and check it against the brief.
 5. **Rotated furniture.** A piece that isn't square to the walls gets its own pair of VPs, still on the same horizon ("combined" 1+2 perspective). Don't force it onto the room VP.
 6. **Circles** (round tables, lamp shades, pots) become ellipses. They flatten as they near the horizon and open up as they move away from it. An ellipse exactly at eye level is a straight line.
 
@@ -77,16 +77,14 @@ Widths and heights are easy, because you measure them on the back wall with `s`.
 ## Pair with
 [Plan to interior view](../plan-to-interior-view/SKILL.md) for the code-built version, Comic construction basics (the `comic-construction-basics` skill, if installed) for clean ink over underdrawing.
 
+## Done
+
+The self-check passes: receding edges meet the VP, the back-wall ratio and horizon height are right, one plan dimension checks both ways, and the flipped and thumbnail views show no error.
+
 ## Sources
-- https://schoolofsketching.com/blog-in-english/one-point-perspective-in-drawing
-- https://schoolofsketching.com/blog-in-english/perspective
-- https://schoolofsketching.com/blog-in-english/types-of-interior-perspective
-- https://schoolofsketching.com/blog-in-english/mistakes
-- https://schoolofsketching.com/blog-in-english/10rules
-- https://schoolofsketching.com/blog-in-english/interior-sketching-series
-- https://www.sketchlikeanarchitect.com/blog/1-point-interior-perspective-for-beginner
-- https://www.sketchlikeanarchitect.com/blog/how-to-draw-repeating-elements-in-perfect-perspective-without-a-ruler
-- https://www.sketchlikeanarchitect.com/blog/how-to-improve-perspective-sketching
-- https://www.sketchlikeanarchitect.com/blog/3-common-mistakes-when-sketching-human-figures
-- https://www.sketchlikeanarchitect.com/blog/what-type-of-perspective-should-you-choose
-- The distance-point construction, seated eye height and typical furniture heights are standard drafting practice added to the sources. The distance-point and diagonal methods were checked numerically against an exact projection.
+
+- Sources and notes: [references/sources.md](references/sources.md).
+
+## History
+
+- 1.0.1: method-only pass: typical heights and sources moved to references/ with one-line pointers; Done section added from the self-check (owner card t602s2864).

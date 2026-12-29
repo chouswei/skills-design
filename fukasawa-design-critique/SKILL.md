@@ -5,6 +5,9 @@ description: >-
   or brand design through Naoto Fukasawa’s lens: Without Thought, outline
   (輪郭), ordinary fit (ふつう), Super Normal, embodiment. Cut quiet-as-style;
   force fit to everyday use. Prefer English; keep Japanese terms as glosses.
+metadata:
+  pattern: reviewer
+  version: "1.0.0"
 ---
 # Fukasawa design critique
 
@@ -29,15 +32,9 @@ If situation is missing, infer the smallest honest air from the artifact and say
 6. **Embodiment.** Has a countenance appeared — Oh / Hmm / Ah — because something known became a body? Do object and air cause each other?
 7. **Erase intention (意図).** Can the intention disappear and the thing still stand? If the critique needs the concept sentence, the object is not finished.
 
-## Calibration examples (tests, not styles to copy)
+## Calibration examples
 
-- MUJI wall-mounted CD player — kitchen-fan pull cord; hand already knows
-- Umbrella groove — cylinder deleted; behavior caught by architecture
-- Plastic box cutter over stainless designed cutter — Super Normal correction
-- Magis aluminum stool / Déjà-vu — authored normality
-- MODIFY lamps (sphere / dome / bucket) — archetype, then technology
-- HIROSHIMA — a name that wore into shared language
-- ±0 / good-enough presence — degree of presence, not this-is-the-one showiness
+- Calibration examples (tests, not styles to copy): [references/calibration.md](references/calibration.md).
 
 ## Deliver
 
@@ -58,3 +55,7 @@ Replacement (if CORRECT): (concrete next form or test)
 - **CORRECT** — name the error and the replacement (prefer over vague CUT).
 
 Tone: noticing, not manifesto. One real miss beats seven soft compliments.
+
+## History
+
+- 1.0.0: first versioned release; calibration examples moved to references/calibration.md with a one-line pointer (owner card t602s2864).

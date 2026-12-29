@@ -6,7 +6,7 @@ description: >-
   copy) for this brief instead of templated defaults.
 metadata:
   pattern: pipeline
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 # Frontend design
 
@@ -27,17 +27,7 @@ Parts adapted from Google Gemini's gemini-frontend-design (Apache-2.0), https://
 
 ## 2. Know the defaults you are avoiding
 
-Generated UI clusters around a few looks. Each is fine when the brief asks for it; none is a choice when it shows up regardless of subject:
-
-1. Warm cream background, high-contrast serif display, terracotta accent.
-2. Near-black or dark slate background with one acid-green, vermilion or neon-purple glow accent.
-3. Broadsheet layout: hairline rules, zero radius, dense columns.
-4. SaaS card kit: identical rounded cards, one radius everywhere, the same soft grey shadow, decorative gradient washes.
-5. Template chrome: ALL-CAPS tracked eyebrow over every heading, `A · B · C` meta strings, `WORD — fragment` labels, tinted near-black for black, monospace for small labels, `→` on every link and button.
-
-Typographic tells to avoid unless asked: one accented word in a headline, all-caps labels, labels above content that add nothing. Numbered markers (01 / 02 / 03) only when the content really is a sequence.
-
-Words like "artisanal", "craft", "warm" or a vintage decade do not call for beige. When the brief leaves the palette open, try another direction: bold color-blocking; deep roast, forest, ink or marine darks; cool stone or silver; sunlit pastels; crisp gallery light.
+- Before building, check the plan against [references/defaults.md](references/defaults.md) and revise any axis that is a default the brief didn't ask for.
 
 ## 3. Plan, then check the plan, then build
 
@@ -69,39 +59,7 @@ Words like "artisanal", "craft", "warm" or a vintage decade do not call for beig
 
 ## 5. Color
 
-Color source: Isaac (@isaacdsign), "Color for Designers", https://x.com/isaacdsign/status/2130374365435060500. Rules reworded.
-
-- Keep most of the palette muted. Save the bright colors for the few places that need attention, such as the primary button.
-- Run a greyscale test: turn the design grey, and the hierarchy should still read. If it doesn't, fix lightness before you fix hue.
-- Use one brand color and lots of neutrals.
-- Split the palette about 60/30/10: dominant (usually the background or neutral), secondary, and accent.
-- Build one 10-step scale (50–900) from the brand color. Pick every shade from that scale instead of inventing new ones. One way to make the steps is to lay the color over black at falling opacity and sample each step.
-- Name tokens by role (`text-secondary`, `error`), not by look (`grey-500`, `red`). Keep red and green for error and success.
-- Use one color for everything clickable, so links and buttons read as interactive.
-- Design every state: default, hover, pressed, focus and disabled. Make each state one step up or down the scale from the default.
-- Dark mode is not an inversion. Use dark greys instead of pure black, lift raised surfaces with lighter greys, and desaturate bright colors.
-- Give body text at least 4.5:1 contrast against its background.
-- Never let color be the only signal. Pair it with an icon or text, and label charts directly.
-- Perceived lightness changes with hue: yellow looks brighter than blue at the same scale step. Check each step by eye.
-- Tint greys toward the brand hue so neutrals feel part of the palette.
-- Judge colors in place, on the real surface next to their neighbours, not as lone swatches.
-- Tint shadows toward the palette instead of using pure black.
-
-### Color cheatsheet
-
-| Check | Pass |
-| --- | --- |
-| Mute and accent | Most colors muted; bright only where attention is needed |
-| Greyscale test | Hierarchy survives without hue |
-| Palette | One brand color, lots of neutrals, 60/30/10 split |
-| Scale | Every shade from one 50–900 scale |
-| Tokens | Named by role; red and green only for error and success |
-| Clickable | One color for all interactive elements |
-| States | Default, hover, pressed, focus, disabled, one step apart |
-| Dark mode | Dark greys, lighter raised surfaces, desaturated brights |
-| Contrast | Body text ≥ 4.5:1 |
-| Not color alone | Icon or text alongside; charts labeled |
-| Tints | Greys and shadows tinted, never pure black |
+- Colour: follow [references/color.md](references/color.md); keep most of the palette muted and check hierarchy in greyscale.
 
 ## 6. Restraint and quality floor
 
@@ -150,7 +108,9 @@ These are taste defaults. The brief or the user can override any of them.
 2. Take screenshots at desktop size, of the first screen and of the sections below it, and at a 390×844 phone size.
 3. Look at the screenshots, not just the code. Check for a single-line desktop nav, a clean scrolled header, no collisions, no horizontal overflow and no clipped words, with the type hierarchy held to the footer.
 4. Fix everything you find in one pass, then re-check.
+5. Before hand-over, run layout-review on the rendered screenshots and fix what it lists.
 
 ## History
 - 1.2.0 (2026-12-09): fold in type limits, navigation, the dark-slate neon-purple default with alternative palette directions, fresh-build theme tokens, opening-screen fit, imagery, hygiene checks, taste Defaults (override when the brief says otherwise) and a render check; add matching rows to Before you finish. Parts adapted from Google Gemini's gemini-frontend-design (Apache-2.0). Owner card t504s2173.
 - 1.1.0 (2026-12-09): add section 5, Color: muted palette, greyscale test, one brand color with neutrals, 60/30/10, 50–900 scale, role-named tokens, one clickable color, states, dark mode, 4.5:1 contrast, color never the only signal, tinted greys and shadows, plus a cheatsheet. Source: Isaac (@isaacdsign), "Color for Designers". Owner ask t503u.
+- 1.2.1: method-only pass: section 2 defaults and section 5 colour rules moved to references/ with one-line pointers; render check adds a layout-review pointer before hand-over (owner card t602s2864).
