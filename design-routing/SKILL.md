@@ -7,7 +7,7 @@ description: >-
   likeness face sketching.
 metadata:
   pattern: pipeline
-  version: "1.1.2"
+  version: "1.1.3"
 ---
 # Design skill routing
 
@@ -30,6 +30,7 @@ Use when a design ask arrives and the skill is unclear. Prefer one primary skill
 |-----|--------|
 | Build or restyle a web UI with a deliberate, non-template visual direction | [frontend-design](../frontend-design/SKILL.md) |
 | Review a layout (slide, poster, document, page, dashboard, screen, diagram) for scannability and visual order before hand-over | [layout-review](../layout-review/SKILL.md) |
+| Quick check of any layout (slides, a page, a doc, a UI, a diagram) for proximity, alignment, repetition and contrast | [crap-check](../crap-check/SKILL.md) |
 | Review a branch, PR or uncommitted change for interface regressions (asked for only) | [interface-review](../interface-review/SKILL.md) |
 | Deep review of iOS, iPadOS or macOS UI against Apple's Human Interface Guidelines, including Liquid Glass, Apple Pay or iPhone Duo | [apple-design](../apple-design/SKILL.md) |
 | Build or check UI against a condensed Apple HIG, Material Design 3 or WCAG 2.2 checklist | [platform-design-rules](../platform-design-rules/SKILL.md) |
