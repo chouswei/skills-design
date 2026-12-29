@@ -8,9 +8,10 @@ Agent Skills for Cursor and Claude Code. Each folder holds one skill (`<name>/SK
 
 Symlink a skill folder into `~/.cursor/skills/` and/or `~/.claude/skills/`, or use a project-level `.cursor/skills/` or `.claude/skills/` folder. Do not clone this repo over an existing skills folder.
 
-## Skills (27)
+## Skills (28)
 
 - `apple-design`
+- `crap-check`
 - `decision-checks`
 - `decision-inverter`
 - `design-routing`

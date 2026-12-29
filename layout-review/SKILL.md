@@ -6,7 +6,7 @@ description: >-
   handing it over.
 metadata:
   pattern: reviewer
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 # Layout review
 
@@ -19,12 +19,9 @@ Not for building or restyling a web UI (frontend-design), reviewing what a code 
 - The layout as rendered: a screenshot, export or image. Review the rendered result, not the source alone.
 - Where it will be seen (screen size, print, phone) and what the reader should find first, if known.
 
-## Step 1: CRAP diagnostic, in this order
+## Step 1: CRAP
 
-1. **Proximity.** Related things are grouped, and unrelated things are separated. The gap within a group is smaller than the gap between groups.
-2. **Alignment.** Every element sits on a shared axis. Flag mixed alignments, such as a centred heading over left-aligned body text with no reason.
-3. **Repetition.** Sizes, weights, colours, line weights, corner radii and spacing repeat consistently. Nested corner radii stay in proportion: an inner radius is about the outer radius minus the padding between them.
-4. **Contrast.** Things that differ, differ decisively in size, weight, colour or space. Each view has one focal point.
+Run crap-check first.
 
 ## Step 2: Secondary checks
 
@@ -55,3 +52,4 @@ Every check passes, or is listed with its smallest fix. The verdict sentence and
 ## History
 
 - 1.0.0: first version.
+- 1.0.1: Step 1 CRAP diagnostic replaced by "Run crap-check first."; secondary and dashboard checks unchanged.
