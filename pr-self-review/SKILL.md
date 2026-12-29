@@ -7,9 +7,9 @@ description: >-
   per-item KEEP/KILL/NARROW/CORRECT/EXTEND and BLOCKING/LATER tags.
 metadata:
   pattern: reviewer
-  version: 1.0.8
+  version: 1.0.9
 ---
-# PR self-review (v1.0.8)
+# PR self-review (v1.0.9)
 
 ## When
 You own the PR and you review it yourself. No other bot reviews it. The owner merges.
@@ -20,7 +20,8 @@ Verdict words and the proof bar come from `first-principles-work-critique`. For 
 
 ## Steps
 1. **State the claim first.** List every behaviour the PR adds, changes or widens. Diff it against the default branch.
-   - Each behaviour must be in the model or requirements in THIS PR (claim before build).
+   - Each behaviour must be in the model or requirements before code lands (claim before build): either in THIS PR, or already Saved on the SysMLEdge desk and exported in its own model-export PR (cited by desk rev and requirement ids).
+   - Check the ask and each claimed behaviour against the product's design principles, held as id'd elements on its desk model; cite the relevant principle ids in the claim list (link only; weighing trade-offs is separate).
    - Gaps that existed before the PR may be tagged LATER.
    - Treat a widening as suspect (for example an update with no WHERE). Refuse or narrow it unless a requirement asks for it.
    - A state that reload or migration can lose (for example an old file without a new field) is a claim too. State what happens, or test it.
@@ -46,8 +47,8 @@ Verdict words and the proof bar come from `first-principles-work-critique`. For 
 PR: <repo>#<n>  head <sha>  vs <default branch> <sha>
 Verdict: PASS | NARROW | BLOCK
 
-Claims (behaviour -> where required in this PR):
-1. <behaviour> -> <model/requirement file:line> | widening? <yes/no, why>
+Claims (behaviour -> requirement/desk rev + principle ids):
+1. <behaviour> -> <file:line or desk rev + req ids; principle ids> | widening? <yes/no, why>
 
 Validator (errors per file, default -> head):
 - <file>: <n> -> <n>
@@ -62,6 +63,7 @@ Items:
 
 LATER carried to PR body: <list, none dropped>
 Shipped claim: <the narrower true claim>
+Owner question (only if needed): none | <question> — requirements: <ids>; checks: <VER ids + printed result>; needs owner because: <new requirement | conflict | irreversible step> (if an existing requirement and check settle it, decide and report instead of asking)
 Merge: owner
 ```
 
@@ -71,3 +73,4 @@ Merge: owner
 - 1.0.6: step 3 scopes box CI by what the PR changes: a model-only export PR (only `sysml-models/` and `.desk-rev`) runs just the model and SysML checks; any PR that changes code, mixed PRs included, runs every workflow job as written (owner rule 2026-12-22).
 - 1.0.8: step 3 adds property-based tests or a fuzz target for parsers, protocols, serializers, state machines and other code with invariants, pointing to property-tests-and-fuzzing (owner card t587s2790).
 - 1.0.7: step 3 names the stamp path `sysml-models/.desk-rev`.
+- 1.0.9 (2026-12-29): step 1 accepts a behaviour already Saved on the SysMLEdge desk and exported in its own PR (cited by desk rev and requirement ids), and links each ask/claim to the product's design principle ids on its desk model; report template adds requirement/check/reason grounding for any owner question.
