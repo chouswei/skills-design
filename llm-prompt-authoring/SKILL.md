@@ -6,7 +6,7 @@ description: >-
   the prose bar.
 metadata:
   pattern: pipeline
-  version: "1.5.1"
+  version: "1.5.2"
 ---
 # LLM prompt authoring
 
@@ -44,12 +44,12 @@ Long-running work: tell the model to make incremental progress and to keep durab
 A helper or performer brief is self-contained and sized to the real goal, not a smaller stand-in. It gives:
 - the bigger goal;
 - guardrails (allowed paths and tools, owner gates, stop conditions);
-- a clear definition of done that asks for the outcome: the job done, checked and reported back, not a draft (a done job still ends in a PR or proposal the owner merges);
+- a clear definition of done that asks for the outcome: the job done, checked and reported back, not a draft (a done job still ends in a PR or proposal, merged per the Merging section of pr-self-review);
 - a way to check the work (the test, command or evidence to return);
 - context pointers (plain paths, never @) and where to return results.
 - when the work uses remote commands, run them in a non-login shell (never `bash -l` or `bash -lc`) and wrap each ssh/scp or other remote call in a timeout (for example `timeout 120 ssh ...`) so a hang fails fast and reports;
 
-Pass only the skills it needs. Do not script the steps; the model investigates and chooses the method. Do not undersize the task: if the check can catch a miss, give the model the whole goal rather than a scripted slice. A helper that inherits the author's context (fork) is not an independent review. Briefs keep the owner gates: no push without go, the owner merges. When the result comes back, the owning bot runs its own review skill (for example pr-self-review or first-principles-work-critique) before its single result message to the owner; no outside review.
+Pass only the skills it needs. Do not script the steps; the model investigates and chooses the method. Do not undersize the task: if the check can catch a miss, give the model the whole goal rather than a scripted slice. A helper that inherits the author's context (fork) is not an independent review. Briefs keep the owner gates: no push without go; merge per the Merging section of pr-self-review. When the result comes back, the owning bot runs its own review skill (for example pr-self-review or first-principles-work-critique) before its single result message to the owner; no outside review.
 
 ### Headless brief checklist (a run that cannot ask questions)
 A non-interactive run cannot stop to ask, so the brief answers in advance. Include:
@@ -58,7 +58,7 @@ A non-interactive run cannot stop to ask, so the brief answers in advance. Inclu
 - What to do instead of asking: a default for each open choice; when genuinely blocked, write a short blocker note naming the question, then stop.
 - Done-when: the check that proves the job is done (test command, expected result) and what to report.
 - Report-to: the file or row where the result goes, and the one-line final message.
-- Push early: commit and push a work-in-progress branch about every 30 turns or every 20 minutes, whichever comes first, never to the default branch (the owner merges); write a result note at the end (what changed, what was checked, what is left, last commit). A hung or killed run then loses at most one slice.
+- Push early: commit and push a work-in-progress branch about every 30 turns or every 20 minutes, whichever comes first, never to the default branch (merge per the Merging section of pr-self-review); write a result note at the end (what changed, what was checked, what is left, last commit). A hung or killed run then loses at most one slice.
 
 Tiny edits: if you already know the exact text of a few small edits, do not write that text into a brief for another model to type back. The brief and the wait cost more than the edit. Make the edit yourself, or give the goal and the check and let the run find the text.
 
@@ -99,4 +99,5 @@ Return the prompt ready to paste, plus a 2--5 line rationale of choices (tone, s
 Sources: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 
 ## History
+- 1.5.2 (2026-12-30): the three "the owner merges" lines now point to the Merging section of pr-self-review (owner card t607s2902).
 - 1.5.1: Goal: before starting, restate the goal in your own words, plus the smallest change that meets it; checklist line added (owner card t587s2790).

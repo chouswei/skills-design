@@ -1,18 +1,18 @@
 ---
 name: pr-self-review
 description: >-
-  Use when the owning bot or its Claude Code run reviews its own PR before the
-  owner merges: state the claim first, read the artifact, run instead of trust,
+  Use when the owning bot or its Claude Code run reviews its own PR before it is
+  merged: state the claim first, read the artifact, run instead of trust,
   prove the tests bite, match model to code, then give PASS/NARROW/BLOCK with
   per-item KEEP/KILL/NARROW/CORRECT/EXTEND and BLOCKING/LATER tags.
 metadata:
   pattern: reviewer
-  version: 1.0.9
+  version: 1.0.10
 ---
-# PR self-review (v1.0.9)
+# PR self-review (v1.0.10)
 
 ## When
-You own the PR and you review it yourself. No other bot reviews it. The owner merges.
+You own the PR and you review it yourself. No other bot reviews it. Merging follows **Merging** below.
 In-run concertmaster (and other in-run reviewer) roles use this method as the owning bot's own check.
 When a hand-off run does the review (claude-code-handoff-timing, step 7), it follows these steps inside the run as a fresh review pass and saves the report as REVIEW.md next to RESULT.md; RESULT's review line gives the verdict and the must-fix count. The bot then checks by report: it matches the head sha and CI and lists the not-run checks. It runs these steps itself only when RESULT is missing, contradicts CI, or the change is architecture, interface or requirement.
 
@@ -40,7 +40,34 @@ Verdict words and the proof bar come from `first-principles-work-critique`. For 
    - Tag every item BLOCKING or LATER.
    - Carry LATER items forward in the PR body. Never drop one.
 7. **Re-review covers the original finding, the delta and the affected dependencies.** Reuse passing evidence whose own relevant inputs, claims and dependencies are unchanged, citing its provenance; do not require an unchanged global head. Independent findings get an independent recheck; there is no blanket re-review.
-8. **Ship only the narrower true claim.** Merges are the owner's.
+8. **Ship only the narrower true claim.** Then merge as **Merging** says.
+
+## Merging
+Only the owning bot merges, by squash. A Claude Code run never merges.
+The owning bot may squash-merge without an owner card only when all four gates hold:
+1. CI is green, or the repo has no checks.
+2. The author bot's own self-review passed (this skill).
+3. The private-detail scrub found 0 hits.
+4. The head is unchanged since those checks. Merge with `--match-head-commit`.
+
+And the PR is one of these kinds:
+1. It carries out a change the owner already approved in their own words, on a card or in chat that the merging bot has verified in the transcript. The diff stays inside that scope. Cite the approval id in the merge body.
+2. It is mechanical with no behaviour change: typos, links, formatting, version-pin or digest refreshes, moving history into `references/`.
+3. It is a model-only desk export PR, touching only `sysml-models/` and `.desk-rev`, after a desk Save the owner approved.
+
+These always need an owner card, even when a kind above matches:
+- a new, retired or deleted skill or repo;
+- anything touching CI workflows, permissions, secrets or settings;
+- architecture, interface or requirement changes;
+- product code;
+- first publication on any public surface;
+- anything where the scope is unclear.
+
+Otherwise, ask the owner with an option card and merge only on the owner's yes.
+
+The merge body names the kind (`auto-merge kind 1`, `2` or `3`), the approval id when there is one, the head sha, and `Private-detail scrub: 0 hits`.
+
+Merging is not releasing: tags, releases and deploys still need the owner's ask (merge-is-not-release).
 
 ## Report template
 ```
@@ -64,10 +91,11 @@ Items:
 LATER carried to PR body: <list, none dropped>
 Shipped claim: <the narrower true claim>
 Owner question (only if needed): none | <question> — requirements: <ids>; checks: <VER ids + printed result>; needs owner because: <new requirement | conflict | irreversible step> (if an existing requirement and check settle it, decide and report instead of asking)
-Merge: owner
+Merge: <auto-merge kind 1|2|3 | owner card>
 ```
 
 ## History
+- 1.0.10 (2026-12-30): adds **Merging**, the auto-merge policy: the owning bot may squash-merge without an owner card only when CI is green (or there are no checks), its self-review passed, the scrub found 0 hits and the head is unchanged, and the PR is kind 1 (a change the owner already approved), kind 2 (mechanical, no behaviour change) or kind 3 (model-only desk export after an approved Save); the listed cases always need an owner card (owner card t607s2902).
 - 1.0.4 (2026-12-11): when a hand-off run does the review it saves REVIEW.md and the bot checks by report; the bot repeats the steps only when RESULT is missing, contradicts CI, or the change is architecture, interface or requirement (owner card t521s2391, report grokbot-token-audit-20261211 F3).
 - 1.0.5 (2026-12-17): step 3 follows the repo's verification skill for the end-to-end check when there is one, records its result as one short line in RESULT.md, and asks it to stop what it started and clean temp files (owner card t546s2600).
 - 1.0.6: step 3 scopes box CI by what the PR changes: a model-only export PR (only `sysml-models/` and `.desk-rev`) runs just the model and SysML checks; any PR that changes code, mixed PRs included, runs every workflow job as written (owner rule 2026-12-22).
