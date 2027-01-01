@@ -6,9 +6,11 @@ description: >-
   copy) for this brief instead of templated defaults.
 metadata:
   pattern: pipeline
-  version: "1.2.1"
+  version: "1.3.0"
 ---
 # Frontend design
+
+For an existing dashboard or app screen, go to [Redesigning an existing dashboard or app screen](#redesigning-an-existing-dashboard-or-app-screen).
 
 Make deliberate visual choices that fit this brief and this subject. A distinctive point of view beats a safe template. The brief's own words always win.
 
@@ -110,7 +112,35 @@ These are taste defaults. The brief or the user can override any of them.
 4. Fix everything you find in one pass, then re-check.
 5. Before hand-over, run layout-review on the rendered screenshots and fix what it lists.
 
+## Redesigning an existing dashboard or app screen
+
+Use this when the user wants an existing dashboard or app screen (code or screenshot) to look clearer and more polished while keeping its content and behaviour. Use the product's own design system or tokens throughout. Follow these steps in place of sections 1–3; where a general rule elsewhere in this skill would change or remove content, the inventory below wins.
+
+Method adapted from unslop-dashboard by Yasir Ahmad Noori (MIT), https://github.com/yasirnoori/unslop-dashboard.
+
+1. **Take inventory.** Before changing anything, list every label, number, date, status, nav item, action and chart. This list is the contract: keep every item with the same value, and keep the behaviour (links, handlers, form fields, states, routes and test ids). Never invent metrics, trends, people or features; remove an empty slot. Remove only empty or duplicated content, and note every cut for the report. From a screenshot, mark unreadable text instead of guessing.
+2. **Name what's wrong.** Note which of these apply: no shared spacing scale; everything boxed so nothing leads; weak key numbers; same-weight colour; repeated or internal text; generic icons that carry no meaning; decorative charts; clipped or overflowing text; too many equal-weight actions.
+3. **Fix one layer at a time, in this order.** Colour can't save bad spacing, and good type looks wrong in a broken layout.
+   - **Spacing:** use one spacing scale. Keep related items closer than unrelated ones, align edges, and drop boxes that don't express structure.
+   - **Colour:** give the screen one primary action and make other actions quieter. Use semantic colour for status, always with the status word too.
+   - **Icons:** use one consistent icon set. Keep only icons whose meaning fits their label.
+   - **Type:** make a clear size jump between key numbers and their labels. Use tabular numbers where values align.
+   - **Charts and details:** choose the smallest chart that answers the question and draw it only from real values. Highlight what matters.
+4. **Build** in the user's stack and existing files. Restyle existing components instead of replacing them. Make the screen responsive down to narrow screens by rearranging the layout without hiding navigation.
+5. **Check** the rendered result on wide and narrow screens:
+   - Every inventory item is present with the same value, apart from reported cuts, and behaviour is unchanged.
+   - Nothing is clipped, overlapping or overflowing.
+   - Every gap is on the scale, and one primary action is visible.
+   - In a squint test, the numbers lead.
+   - Text contrast is at least 4.5:1, status is never shown by colour alone, and keyboard focus is visible.
+
+   Fix what fails, then run [layout-review](../layout-review/SKILL.md) on the rendered result.
+6. **Report** the redesign, 3–5 before/after lines with a reason for each, and anything removed or anything in the source that looks like a mistake. Point out suspected mistakes; don't silently fix the user's data.
+
+**Done** when every check passes, layout-review findings are resolved or reported, and the report is delivered.
+
 ## History
+- 1.3.0 (2027-01-01): add a method for redesigning an existing dashboard or app screen: inventory contract, diagnosis, ordered layers, build, checks and report (owner card t620s2953).
 - 1.2.0 (2026-12-09): fold in type limits, navigation, the dark-slate neon-purple default with alternative palette directions, fresh-build theme tokens, opening-screen fit, imagery, hygiene checks, taste Defaults (override when the brief says otherwise) and a render check; add matching rows to Before you finish. Parts adapted from Google Gemini's gemini-frontend-design (Apache-2.0). Owner card t504s2173.
 - 1.1.0 (2026-12-09): add section 5, Color: muted palette, greyscale test, one brand color with neutrals, 60/30/10, 50–900 scale, role-named tokens, one clickable color, states, dark mode, 4.5:1 contrast, color never the only signal, tinted greys and shadows, plus a cheatsheet. Source: Isaac (@isaacdsign), "Color for Designers". Owner ask t503u.
 - 1.2.1: method-only pass: section 2 defaults and section 5 colour rules moved to references/ with one-line pointers; render check adds a layout-review pointer before hand-over (owner card t602s2864).
